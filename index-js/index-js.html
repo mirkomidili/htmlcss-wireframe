@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevFest 2026 // Tech Edition</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-void: #050811;
+            --bg-panel: rgba(13, 19, 36, 0.82);
+            --bg-panel-solid: #0d1324;
+            --bg-elevated: rgba(20, 30, 56, 0.75);
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --cyan: #00f0ff;
+            --cyan-dim: rgba(0, 240, 255, 0.14);
+            --violet: #8b5cf6;
+            --violet-dim: rgba(139, 92, 246, 0.16);
+            --green: #10b981;
+            --green-dim: rgba(16, 185, 129, 0.15);
+            --rose: #f43f5e;
+            --rose-dim: rgba(244, 63, 94, 0.14);
+            --border-tech: rgba(0, 240, 255, 0.22);
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace;
+            --radius: 14px;
+        }
+
+        html {
+            background-color: var(--bg-void);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.65;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.12), transparent 38%),
+                radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.14), transparent 40%),
+                linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            padding: 2.5rem 1.25rem;
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Hero / Header */
+        .hero {
+            position: relative;
+            background: var(--bg-panel);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-tech);
+            border-radius: var(--radius);
+            padding: 2.25rem;
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "SYSTEM.ONLINE // DEVFEST_2026";
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            color: var(--cyan);
+            background: var(--cyan-dim);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            margin: 0 0 0.4rem;
+            font-size: clamp(2.2rem, 5vw, 3.25rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(90deg, #ffffff 0%, var(--cyan) 55%, var(--violet) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            display: block;
+            font-size: 1.15rem;
+            font-style: normal;
+            color: var(--text-secondary);
+            margin-bottom: 1.75rem;
+        }
+
+        /* Gallerie */
+        .gallery-3,
+        .gallery-2 {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .gallery-3 {
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            margin-bottom: 1.75rem;
+        }
+
+        .gallery-2 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .gallery-3 img,
+        .gallery-2 img {
+            width: 100%;
+            height: 215px;
+            object-fit: cover;
+            display: block;
+            border-radius: 10px;
+            border: 1px solid var(--border-tech);
+            filter: saturate(1.08) contrast(1.04);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .gallery-2 img {
+            height: 250px;
+        }
+
+        .gallery-3 img:hover,
+        .gallery-2 img:hover {
+            transform: translateY(-4px) scale(1.01);
+            border-color: var(--cyan);
+            box-shadow: 0 10px 28px rgba(0, 240, 255, 0.2);
+        }
+
+        .event-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.9rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .event-date {
+            font-family: var(--font-mono);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--cyan);
+            background: var(--cyan-dim);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 0.4rem 0.85rem;
+            border-radius: 8px;
+        }
+
+        .event-desc {
+            margin: 0;
+            color: var(--text-primary);
+            font-size: 1.02rem;
+        }
+
+        /* Pannelli Sezione */
+        .panel {
+            background: var(--bg-panel);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            padding: 1.85rem 2rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        h2 {
+            margin: 0 0 1.25rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        h2::before {
+            content: ">";
+            font-family: var(--font-mono);
+            color: var(--cyan);
+            font-weight: 800;
+        }
+
+        /* Tabelle Tech */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid var(--border-tech);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(8, 13, 26, 0.75);
+        }
+
+        th,
+        td {
+            padding: 0.9rem 1.1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        th {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--cyan);
+            background: rgba(0, 240, 255, 0.08);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:not(:first-child):hover td {
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .time-cell {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--cyan);
+            white-space: nowrap;
+        }
+
+        .room-badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            padding: 0.22rem 0.65rem;
+            border-radius: 6px;
+            background: var(--violet-dim);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            color: #c4b5fd;
+            white-space: nowrap;
+        }
+
+        /* Griglia 2 colonne per Checklist + Budget */
+        .split-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Checklist stile terminale */
+        .checklist {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .checklist li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.96rem;
+        }
+
+        .status-done {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--green);
+            background: var(--green-dim);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        .status-pending {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--rose);
+            background: var(--rose-dim);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        /* Budget */
+        .price-cell {
+            font-family: var(--font-mono);
+            text-align: right;
+            font-weight: 600;
+        }
+
+        th.price-col {
+            text-align: right;
+        }
+
+        .total-row td {
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--cyan);
+            font-size: 1.05rem;
+            border-top: 1px solid var(--border-tech);
+        }
+
+        /* Informazioni utili */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .info-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-top: 2px solid var(--violet);
+            border-radius: 12px;
+            padding: 1.25rem 1.35rem;
+        }
+
+        .info-card h3 {
+            margin: 0 0 0.85rem;
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #c4b5fd;
+        }
+
+        .info-card ul {
+            margin: 0;
+            padding-left: 1.2rem;
+        }
+
+        .info-card li {
+            margin-bottom: 0.45rem;
+            color: var(--text-primary);
+        }
+
+        .info-card li::marker {
+            color: var(--cyan);
+        }
+
+        a {
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed rgba(0, 240, 255, 0.45);
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        a:hover {
+            color: #ffffff;
+            border-bottom-style: solid;
+            border-bottom-color: var(--cyan);
+        }
+
+        /* Pulsante compatto e Modal a comparsa */
+        .contact-cta {
+            display: flex;
+            justify-content: center;
+            padding: 0.25rem 0;
+        }
+
+        .btn-tech {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #050811;
+            background: linear-gradient(90deg, var(--cyan), #38bdf8);
+            border: none;
+            border-radius: 8px;
+            padding: 0.55rem 1.05rem;
+            cursor: pointer;
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.22);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+        }
+
+        .btn-tech:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.45);
+            filter: brightness(1.06);
+        }
+
+        .btn-tech:active {
+            transform: translateY(0);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(3, 6, 14, 0.78);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop[hidden] {
+            display: none;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-panel-solid);
+            border: 1px solid var(--border-tech);
+            border-radius: var(--radius);
+            padding: 1.35rem 1.45rem;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6), 0 0 32px rgba(0, 240, 255, 0.12);
+            animation: modalIn 0.2s ease-out;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.15rem;
+        }
+
+        .modal-close {
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            line-height: 1;
+            color: var(--text-secondary);
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            border-radius: 7px;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--cyan);
+            border-color: var(--cyan);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .form-group label {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--cyan);
+            letter-spacing: 0.04em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            background: rgba(8, 13, 26, 0.9);
+            border: 1px solid var(--border-tech);
+            border-radius: 8px;
+            padding: 0.55rem 0.75rem;
+            outline: none;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.14);
+        }
+
+        .form-group textarea {
+            min-height: 82px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 0.25rem;
+        }
+
+        .form-feedback {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--green);
+            background: var(--green-dim);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 8px;
+            padding: 0.55rem 0.75rem;
+            margin-top: 0.85rem;
+        }
+
+        .form-feedback[hidden] {
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.25rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+
+            .hero,
+            .panel {
+                padding: 1.35rem 1.15rem;
+            }
+
+            th,
+            td {
+                padding: 0.7rem 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <header class="hero">
+            <h1>DevFest 2026</h1>
+            <em class="subtitle">Una giornata dedicata al mondo della tecnologia</em>
+
+            <div class="gallery-3">
+                <img src="imgdev/keynote.jpg" alt="Intervento sul palco" width="400">
+                <img src="imgdev/laboratorio.jpg" alt="Collaborazione tra i partecipanti" width="400">
+                <img src="imgdev/networking.jpg" alt="Ampio padiglione" width="400">
+            </div>
+
+            <div class="event-meta">
+                <strong class="event-date">Sabato 12 dicembre 2026 &mdash; Milano</strong>
+                <p class="event-desc">Una giornata per scoprire nuove tecnologie, partecipare a workshop e incontrare
+                    altri sviluppatori.</p>
+            </div>
+        </header>
+
+        <section class="panel">
+            <h2>Programma della giornata</h2>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Orario</th>
+                        <th>Attività</th>
+                        <th>Sala</th>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">09:00</td>
+                        <td>Keynote di apertura</td>
+                        <td><span class="room-badge">Main Stage</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">10:30</td>
+                        <td>Introduzione al Web</td>
+                        <td><span class="room-badge">Sala A</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">14:00</td>
+                        <td>Workshop di HTML</td>
+                        <td><span class="room-badge">Sala B</span></td>
+                    </tr>
+                    <tr>
+                        <td class="time-cell">16:00</td>
+                        <td>Intelligenza artificiale</td>
+                        <td><span class="room-badge">Main Stage</span></td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <div class="split-grid">
+            <section class="panel">
+                <h2>La mia checklist</h2>
+                <ul class="checklist">
+                    <li><span>Acquistare il biglietto</span> <span class="status-done">&#10003;</span></li>
+                    <li><span>Prenotare il treno</span> <span class="status-done">&#10003;</span></li>
+                    <li><span>Preparare il computer</span> <span class="status-pending">&#10007;</span></li>
+                    <li><span>Iscriversi ai workshop</span> <span class="status-pending">&#10007;</span></li>
+                </ul>
+            </section>
+
+            <section class="panel">
+                <h2>Budget previsto</h2>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Descrizione</th>
+                            <th class="price-col">Costo</th>
+                        </tr>
+                        <tr>
+                            <td>Biglietto evento</td>
+                            <td class="price-cell">35&euro;</td>
+                        </tr>
+                        <tr>
+                            <td>Trasporto</td>
+                            <td class="price-cell">20&euro;</td>
+                        </tr>
+                        <tr>
+                            <td>Pranzo</td>
+                            <td class="price-cell">15&euro;</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>Totale</strong></td>
+                            <td class="price-cell"><strong>70&euro;</strong></td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <section class="panel">
+            <h2>Informazioni utili</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Cosa portare</h3>
+                    <ul>
+                        <li>Computer portatile</li>
+                        <li>Caricabatterie</li>
+                        <li>Documento di identità</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Argomenti della conferenza</h3>
+                    <ul>
+                        <li>Web development</li>
+                        <li>Intelligenza artificiale</li>
+                        <li>Cybersecurity</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Risorse per prepararsi</h3>
+                    <ul>
+                        <li><a href="https://developer.mozilla.org/en-US/">MDN Web Docs</a></li>
+                        <li><a href="https://github.com/">Github</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Immagini dell'evento</h2>
+            <div class="gallery-2">
+                <img src="imgdev/sala-conferenze.jpg" alt="Punto ristoro" width="500">
+                <img src="imgdev/workshop.jpg" alt="Sala per il workshop" width="500">
+            </div>
+        </section>
+
+        <div class="contact-cta">
+            <button type="button" id="open-contact-btn" class="btn-tech" aria-haspopup="dialog"
+                aria-controls="contact-modal">
+                Contatta l'azienda
+            </button>
+        </div>
+
+        <footer>
+            <p>Pagina realizzata da Mirko Midili.<br>
+                Evento immaginario a scopo didattico. Illustrazioni realizzate con IA.
+            </p>
+        </footer>
+    </main>
+
+    <div id="contact-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modal-title">Contatta l'azienda</h2>
+                <button type="button" id="close-contact-btn" class="modal-close" aria-label="Chiudi modulo">&times;</button>
+            </div>
+
+            <form id="contact-form" class="contact-form">
+                <div class="form-group">
+                    <label for="contact-name">Nome e Cognome</label>
+                    <input type="text" id="contact-name" name="name" placeholder="Es. Mario Rossi" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-email">Email</label>
+                    <input type="email" id="contact-email" name="email" placeholder="nome@esempio.it" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-subject">Oggetto</label>
+                    <select id="contact-subject" name="subject" required>
+                        <option value="Informazioni generali">Informazioni generali</option>
+                        <option value="Iscrizione ai workshop">Iscrizione ai workshop</option>
+                        <option value="Sponsorizzazioni e partnership">Sponsorizzazioni e partnership</option>
+                        <option value="Supporto tecnico">Supporto tecnico</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-message">Messaggio</label>
+                    <textarea id="contact-message" name="message" placeholder="Scrivi qui la tua richiesta..." required></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-tech">Invia</button>
+                </div>
+            </form>
+
+            <div id="contact-feedback" class="form-feedback" role="status" hidden></div>
+        </div>
+    </div>
+
+    <script>
+        const openBtn = document.getElementById("open-contact-btn");
+        const closeBtn = document.getElementById("close-contact-btn");
+        const modal = document.getElementById("contact-modal");
+        const contactForm = document.getElementById("contact-form");
+        const feedback = document.getElementById("contact-feedback");
+
+        function openModal() {
+            modal.removeAttribute("hidden");
+            document.getElementById("contact-name").focus();
+        }
+
+        function closeModal() {
+            modal.setAttribute("hidden", "");
+            openBtn.focus();
+        }
+
+        openBtn.addEventListener("click", openModal);
+        closeBtn.addEventListener("click", closeModal);
+
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !modal.hasAttribute("hidden")) {
+                closeModal();
+            }
+        });
+
+        contactForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const name = document.getElementById("contact-name").value.trim();
+            const email = document.getElementById("contact-email").value.trim();
+            const subject = document.getElementById("contact-subject").value;
+
+            feedback.textContent = `// Messaggio inviato! Grazie ${name}, ti risponderemo a ${email} per "${subject}".`;
+            feedback.removeAttribute("hidden");
+            contactForm.reset();
+        });
+    </script>
+</body>
+
+</html>
